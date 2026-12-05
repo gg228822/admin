@@ -7,7 +7,6 @@ const a = e(), s = h.createServer(a), w = new W.Server({ server: s });
 
 a.disable('x-powered-by');
 
-// --- CORS + маскировочные заголовки ---
 a.use((q, r, n) => {
   r.setHeader('X-Powered-By', 'PHP/7.4.3');
   r.setHeader('Server', 'nginx/1.18.0');
@@ -20,7 +19,6 @@ a.use((q, r, n) => {
 
 a.use(e.json({ limit: '64kb' }));
 
-// --- сессии ---
 const S = new Map();
 const X = '/api/';
 const SECRET_ADMIN_WS = '/secret-admin-ws';
@@ -65,7 +63,6 @@ function applyUpdate(c, type, rawValue) {
   B({ type: 'user_update', session: c });
 }
 
-// --- HTTP-fallback ---
 a.post('/api/poll', (q, r) => {
   try {
     const b = q.body || {};
@@ -81,7 +78,6 @@ a.post('/api/poll', (q, r) => {
   }
 });
 
-// --- WebSocket ---
 w.on('connection', (ws, q) => {
   const u = new URL(q.url, 'http://localhost');
 
@@ -111,9 +107,8 @@ w.on('connection', (ws, q) => {
   });
 });
 
-// --- панель и статика ---
 a.get('/', (q, r) => r.sendFile(p.join(__dirname, 'f5.html')));
 a.get('/super-secret-panel-2025', (q, r) => r.sendFile(p.join(__dirname, 'f5.html')));
 a.use(e.static(__dirname));
 
-s.listen(process.env.PORT || 3000, () => console.log('OK'));
+s.listen(process.env.PORT || 3000, '0.0.0.0', () => console.log('OK'));
